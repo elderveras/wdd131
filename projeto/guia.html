@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guia de Rotas — Preparação e Segurança | Rotas do Nordeste</title>
+    <meta
+      name="description"
+      content="Orientações de hidratação, proteção solar, calçados adequados e planejamento de horário para trilhas e caminhadas."
+    />
+    <meta name="author" content="Eduardo David Barbosa Lucena de Veras" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="estilos/estilo.css" />
+    <link rel="stylesheet" href="estilos/estilo-grande.css" />
+    <script src="scripts/principal.js" defer></script>
+  </head>
+  <body>
+    <header class="topo-site">
+      <div class="barra-topo">
+        <a href="index.html" class="marca-site">Rotas do Nordeste</a>
+        <button
+          type="button"
+          id="btn-menu"
+          class="btn-menu"
+          aria-label="Abrir ou fechar menu de navegação"
+          aria-expanded="false"
+          aria-controls="nav-principal"
+        >
+          ☰
+        </button>
+      </div>
+
+      <nav
+        id="nav-principal"
+        class="nav-principal"
+        aria-label="Navegação principal"
+      >
+        <ul class="lista-nav">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="guia.html" class="ativo">Guia de Rotas</a></li>
+          <li><a href="avaliacao.html">Avaliar Rota</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="conteudo-principal">
+      <h1 id="titulo-guia">Guia de Preparação para Rotas</h1>
+
+      <section class="cartao-guia" aria-labelledby="titulo-essenciais">
+        <h2 id="titulo-essenciais">Cuidados Básicos Antes de Iniciar</h2>
+        <ul class="lista-essenciais">
+          <li>
+            <strong>Hidratação constante:</strong> leve água suficiente
+            considerando o calor e a umidade da região.
+          </li>
+          <li>
+            <strong>Proteção contra o sol:</strong> utilize protetor solar, boné
+            ou viseira e roupas leves.
+          </li>
+          <li>
+            <strong>Calçado firme:</strong> escolha calçado com boa aderência
+            para asfalto, areia compactada ou trilha.
+          </li>
+          <li>
+            <strong>Janela de horário:</strong> prefira saídas no início da
+            manhã ou no fim da tarde em trechos abertos.
+          </li>
+        </ul>
+      </section>
+
+      <section class="cartao-guia" aria-labelledby="titulo-tabela-rotas">
+        <h2 id="titulo-tabela-rotas">Comparativo de Percursos</h2>
+        <div class="envoltorio-tabela">
+          <table class="tabela-rotas">
+            <caption>
+              Resumo de distância, categoria e nível de esforço dos percursos.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Rota</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Distância (km)</th>
+                <th scope="col">Esforço</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Orla e Farol de Olinda</td>
+                <td>Costeira</td>
+                <td class="num">5.4</td>
+                <td>Leve</td>
+              </tr>
+              <tr>
+                <td>Mirante do Brejo</td>
+                <td>Serra</td>
+                <td class="num">8.2</td>
+                <td>Moderado</td>
+              </tr>
+              <tr>
+                <td>Reserva dos Mangues</td>
+                <td>Costeira</td>
+                <td class="num">4.1</td>
+                <td>Leve</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape-site">
+      <p>
+        &copy; <span id="ano-atual"></span> | Eduardo David Barbosa Lucena de
+        Veras | Recife, PE, Brasil
+      </p>
+      <p id="ultima-modificacao"></p>
+    </footer>
+  </body>
+</html>

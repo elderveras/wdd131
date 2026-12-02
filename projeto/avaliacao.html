@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Avaliação de Rota — Rotas do Nordeste</title>
+    <meta
+      name="description"
+      content="Envie sua avaliação sobre um percurso e consulte as avaliações registradas no armazenamento local do navegador."
+    />
+    <meta name="author" content="Eduardo David Barbosa Lucena de Veras" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="estilos/estilo.css" />
+    <link rel="stylesheet" href="estilos/estilo-grande.css" />
+    <script src="scripts/avaliacao.js" defer></script>
+  </head>
+  <body>
+    <header class="topo-site">
+      <div class="barra-topo">
+        <a href="index.html" class="marca-site">Rotas do Nordeste</a>
+        <button
+          type="button"
+          id="btn-menu"
+          class="btn-menu"
+          aria-label="Abrir ou fechar menu de navegação"
+          aria-expanded="false"
+          aria-controls="nav-principal"
+        >
+          ☰
+        </button>
+      </div>
+
+      <nav
+        id="nav-principal"
+        class="nav-principal"
+        aria-label="Navegação principal"
+      >
+        <ul class="lista-nav">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="guia.html">Guia de Rotas</a></li>
+          <li><a href="avaliacao.html" class="ativo">Avaliar Rota</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="conteudo-principal">
+      <h1 id="titulo-avaliacao">Avaliar Rota</h1>
+
+      <section class="cartao-formulario" aria-labelledby="titulo-form">
+        <h2 id="titulo-form">Registrar Experiência</h2>
+
+        <form id="form-avaliacao" class="formulario-rota" novalidate>
+          <div class="campo-grupo">
+            <label for="nome-visitante"
+              >Seu nome <span class="obrigatorio">*</span></label
+            >
+            <input
+              type="text"
+              id="nome-visitante"
+              name="nomeVisitante"
+              required
+            />
+          </div>
+
+          <div class="campo-grupo">
+            <label for="rota-selecionada"
+              >Rota visitada <span class="obrigatorio">*</span></label
+            >
+            <select id="rota-selecionada" name="rotaSelecionada" required>
+              <option value="">Selecione uma rota...</option>
+              <option value="Orla e Farol de Olinda">
+                Orla e Farol de Olinda
+              </option>
+              <option value="Mirante do Brejo">Mirante do Brejo</option>
+              <option value="Reserva dos Mangues">Reserva dos Mangues</option>
+              <option value="Trilha das Falésias">Trilha das Falésias</option>
+            </select>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="nota-rota"
+              >Nota geral (1 a 5) <span class="obrigatorio">*</span></label
+            >
+            <select id="nota-rota" name="notaRota" required>
+              <option value="">Escolha uma nota...</option>
+              <option value="5">5 — Excelente</option>
+              <option value="4">4 — Muito boa</option>
+              <option value="3">3 — Boa</option>
+              <option value="2">2 — Regular</option>
+              <option value="1">1 — Fraca</option>
+            </select>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="comentario-rota">Observações sobre o percurso</label>
+            <textarea
+              id="comentario-rota"
+              name="comentarioRota"
+              rows="4"
+            ></textarea>
+          </div>
+
+          <p
+            id="mensagem-retorno"
+            class="mensagem-retorno"
+            role="status"
+            aria-live="polite"
+          ></p>
+
+          <button type="submit" class="botao-acao">Salvar Avaliação</button>
+        </form>
+      </section>
+
+      <section class="cartao-historico" aria-labelledby="titulo-historico">
+        <div class="cabecalho-historico">
+          <h2 id="titulo-historico">
+            Avaliações Salvas (<span id="total-avaliacoes">0</span>)
+          </h2>
+          <button
+            type="button"
+            id="btn-limpar-avaliacoes"
+            class="btn-secundario"
+          >
+            Limpar Histórico
+          </button>
+        </div>
+        <ul id="lista-avaliacoes" class="lista-avaliacoes"></ul>
+      </section>
+    </main>
+
+    <footer class="rodape-site">
+      <p>
+        &copy; <span id="ano-atual"></span> | Eduardo David Barbosa Lucena de
+        Veras | Recife, PE, Brasil
+      </p>
+      <p id="ultima-modificacao"></p>
+    </footer>
+  </body>
+</html>
