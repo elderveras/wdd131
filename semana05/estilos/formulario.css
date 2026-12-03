@@ -18,11 +18,33 @@
 }
 
 body {
+  position: relative;
   font-family: var(--fonte-texto);
   font-size: 1rem;
   line-height: 1.5;
   color: var(--cor-preto);
   background-color: var(--cor-cinza-fundo);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("../imagens/fundo-marca-dagua.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: grayscale(100%);
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.topo-site,
+.conteudo-principal,
+.rodape-site {
+  position: relative;
+  z-index: 1;
 }
 
 .topo-site {
@@ -87,12 +109,33 @@ body {
 }
 
 .cabecalho-editorial {
+  position: relative;
+  overflow: hidden;
   background-color: var(--cor-branco);
   border: 1px solid var(--cor-cinza-borda);
   border-radius: 6px;
   padding: 1.35rem;
   display: grid;
   gap: 1rem;
+}
+
+.detalhe-section-img {
+  position: absolute;
+  right: -12px;
+  bottom: -14px;
+  width: 150px;
+  height: auto;
+  opacity: 0.16;
+  filter: grayscale(100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.coluna-destaque,
+.cartao-metrica-preto,
+.cartao-metrica-bordo {
+  position: relative;
+  z-index: 1;
 }
 
 .selo-bordo {
