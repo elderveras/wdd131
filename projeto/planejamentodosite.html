@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Documento de Planejamento do Site — Base Forte Suplementos</title>
+    <title>Planejamento do Site — Rotas &amp; Passeios</title>
     <meta
       name="description"
-      content="Documento de planejamento do site Base Forte Suplementos com nome, finalidade, cenários, esquema de cores, tipografia e wireframes mobile e desktop."
+      content="Documento de planejamento do site Rotas e Passeios, com nome, finalidade, cenários, cores, tipografia e wireframes."
     />
     <meta name="author" content="Eduardo David Barbosa Lucena de Veras" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,91 +15,59 @@
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="estilos/siteplan.css" />
+    <link rel="stylesheet" href="estilos/planejamentodosite.css" />
   </head>
   <body>
     <header class="topo-documento">
       <div class="container">
-        <span class="selo-topo">Planejamento do Site do Projeto</span>
-        <h1>Base Forte Suplementos</h1>
+        <span class="selo-topo">Planejamento do Site</span>
+        <h1>Rotas &amp; Passeios</h1>
         <p class="subtitulo-doc">
-          Autor: Eduardo David Barbosa Lucena de Veras | Pasta do Projeto:
-          <code>projeto/</code>
+          Projeto de guia de roteiros e passeios locais em Pernambuco
         </p>
       </div>
     </header>
 
     <main class="container grade-secoes">
-      <section class="cartao" aria-labelledby="sec-nomenclatura">
-        <h2 id="sec-nomenclatura">Convenções de Nomenclatura</h2>
-        <p>
-          Todos os arquivos e pastas referenciados neste planejamento seguem as
-          convenções do curso (letras minúsculas, hífens para separar palavras,
-          sem espaços, sem acentos e sem caracteres especiais):
-        </p>
-        <ul class="lista-padrao">
-          <li>
-            <code>projeto/planejamentodosite.html</code> — documento de
-            planejamento
-          </li>
-          <li>
-            <code>projeto/estilos/siteplan.css</code> — estilos do documento
-          </li>
-          <li>
-            <code>projeto/imagens/wireframe-mobile.svg</code> — wireframe mobile
-          </li>
-          <li>
-            <code>projeto/imagens/wireframe-desktop.svg</code> — wireframe
-            desktop
-          </li>
-        </ul>
-      </section>
-
       <section class="cartao" aria-labelledby="sec-nome">
         <h2 id="sec-nome">Nome do Site</h2>
-        <p><strong>Nome:</strong> Base Forte Suplementos</p>
+        <p><strong>Nome:</strong> Rotas &amp; Passeios</p>
         <p>
-          <strong>Razão da escolha:</strong> o nome reflete a ideia de construir
-          bons fundamentos de treino, constância e informação clara sobre
-          suplementação esportiva (como creatina, whey protein,
-          multivitamínicos, pré-treino e L-carnitina) sem exageros ou promessas
-          irreais.
+          Escolhi esse nome porque é simples, direto e já mostra logo de cara o
+          foco do site: reunir ideias de passeios, trilhas, praias e roteiros
+          culturais para quem quer sair da rotina.
         </p>
       </section>
 
       <section class="cartao" aria-labelledby="sec-finalidade">
         <h2 id="sec-finalidade">Finalidade do Site</h2>
         <p>
-          Fornecer um guia objetivo e organizado sobre suplementos alimentares
-          voltados a quem treina musculação e busca praticidade para consultar
-          funções, diferenças básicas e cuidados gerais de uso.
+          O objetivo do site é funcionar como um guia prático de passeios e
+          roteiros locais, ajudando quem visita ou mora na região a descobrir
+          novos lugares sem complicação.
         </p>
         <ul class="lista-padrao">
           <li>
-            Reunir informações diretas sobre creatina, whey protein,
-            multivitamínicos, pré-treino e L-carnitina.
+            Mostrar opções de rotas culturais, naturais, históricas e de praia.
           </li>
           <li>
-            Ajudar o visitante a comparar opções e tirar dúvidas rápidas antes
-            de escolher um suplemento.
+            Apresentar dicas rápidas sobre cada passeio para facilitar a escolha
+            do visitante.
           </li>
         </ul>
       </section>
 
       <section class="cartao" aria-labelledby="sec-cenarios">
         <h2 id="sec-cenarios">Cenários</h2>
-        <p>
-          Perguntas representativas do público-alvo que busca orientação sobre
-          suplementação:
-        </p>
+        <p>Algumas dúvidas que um visitante teria ao acessar o site:</p>
         <ol class="lista-ordenada">
           <li>
-            &ldquo;Como diferenciar os principais tipos de whey protein e
-            entender o uso diário da creatina de forma simples?&rdquo;
+            &ldquo;Quais passeios legais eu consigo fazer em um fim de semana
+            entre praia, natureza e centros históricos?&rdquo;
           </li>
           <li>
-            &ldquo;Onde posso consultar rapidamente o papel do pré-treino, da
-            L-carnitina e dos multivitamínicos na rotina de treinos?&rdquo;
+            &ldquo;O que vale a pena visitar primeiro em Olinda ou no litoral e
+            como organizar o roteiro?&rdquo;
           </li>
         </ol>
       </section>
@@ -107,47 +75,45 @@
       <section class="cartao" aria-labelledby="sec-cores">
         <h2 id="sec-cores">Esquema de Cores</h2>
         <p>
-          O esquema combina preto predominante no corpo/estrutura com branco em
-          destaque no cabeçalho, título, rodapé e cartões, além de tons de cinza
-          para contraste:
+          Optei por uma paleta em preto, branco e cinza para dar bastante
+          contraste e deixar as fotos e os títulos em destaque:
         </p>
         <ul class="lista-padrao">
           <li>
-            <strong>Branco (<code>#ffffff</code>):</strong> fundo predominante
-            do cabeçalho (com título e selo) e do rodapé, além dos cartões de
-            conteúdo.
+            <strong>Branco (<code>#ffffff</code>):</strong> usado no cabeçalho,
+            no rodapé e no fundo dos cartões de conteúdo.
           </li>
           <li>
             <strong
               >Preto (<code>#0b0c0e</code> / <code>#16181c</code>):</strong
             >
-            fundo geral da página, áreas dos wireframes, títulos de cartão e
-            textos principais.
+            usado no fundo principal da página, nos destaques dos títulos e nos
+            textos.
           </li>
           <li>
             <strong
-              >Cinza (<code>#24282e</code> / <code>#8c95a0</code> /
-              <code>#d0d6de</code>):</strong
+              >Cinza (<code>#24282e</code> / <code>#8c95a0</code>):</strong
             >
-            bordas, superfícies secundárias, subtítulos e legendas.
+            usado nas bordas, nos textos secundários e nos detalhes dos
+            wireframes.
           </li>
         </ul>
       </section>
 
-      <section class="cartao" aria-labelledby="sec-tipografia">
+      <section class="cartao span-dois" aria-labelledby="sec-tipografia">
         <h2 id="sec-tipografia">Tipografia</h2>
         <p>
-          As fontes selecionadas e aplicadas neste documento são
-          <strong>Montserrat</strong> e <strong>Source Sans 3</strong>:
+          Escolhi duas fontes do Google Fonts que combinam bem e facilitam a
+          leitura:
         </p>
         <ul class="lista-padrao">
           <li>
-            <strong>Montserrat:</strong> títulos (<code>h1</code>,
-            <code>h2</code>), selos e destaques curtos.
+            <strong>Montserrat:</strong> usada nos títulos (<code>h1</code> e
+            <code>h2</code>) e nas etiquetas de destaque.
           </li>
           <li>
-            <strong>Source Sans 3:</strong> parágrafos, listas e textos de apoio
-            para leitura confortável.
+            <strong>Source Sans 3:</strong> usada nos parágrafos, listas e
+            descrições ao longo da página.
           </li>
         </ul>
       </section>
@@ -155,23 +121,322 @@
       <section class="cartao span-dois" aria-labelledby="sec-wireframes">
         <h2 id="sec-wireframes">Wireframes</h2>
         <p>
-          Esboços da página inicial do projeto para visualização em telas móveis
-          e em telas maiores:
+          Esboço de como a página inicial do projeto vai funcionar no celular e
+          no computador:
         </p>
         <div class="grade-wireframes">
           <figure class="box-wireframe">
-            <img
-              src="imagens/wireframe-mobile.svg"
-              alt="Wireframe da página inicial em visualização móvel"
-            />
-            <figcaption>Wireframe — Visualização Móvel</figcaption>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 360 620"
+              width="360"
+              height="620"
+              role="img"
+              aria-label="Wireframe da página inicial no celular"
+            >
+              <rect width="360" height="620" fill="#16181c" />
+              <rect
+                x="20"
+                y="16"
+                width="320"
+                height="588"
+                rx="10"
+                fill="#0b0c0e"
+                stroke="#ffffff"
+                stroke-width="2"
+              />
+              <rect
+                x="36"
+                y="34"
+                width="288"
+                height="44"
+                rx="3"
+                fill="#ffffff"
+              />
+              <text
+                x="180"
+                y="61"
+                fill="#0b0c0e"
+                font-family="sans-serif"
+                font-size="13"
+                font-weight="bold"
+                text-anchor="middle"
+              >
+                HEADER / MENU MOBILE
+              </text>
+              <rect
+                x="36"
+                y="92"
+                width="288"
+                height="120"
+                rx="4"
+                fill="#ffffff"
+                stroke="#8c95a0"
+                stroke-width="1.5"
+              />
+              <rect x="36" y="92" width="288" height="10" fill="#24282e" />
+              <text
+                x="180"
+                y="145"
+                fill="#0b0c0e"
+                font-family="sans-serif"
+                font-size="15"
+                font-weight="bold"
+                text-anchor="middle"
+              >
+                HERO / DESTAQUE
+              </text>
+              <text
+                x="180"
+                y="168"
+                fill="#24282e"
+                font-family="sans-serif"
+                font-size="12"
+                text-anchor="middle"
+              >
+                Título principal + chamada curta
+              </text>
+              <rect
+                x="36"
+                y="226"
+                width="288"
+                height="105"
+                rx="4"
+                fill="#24282e"
+                stroke="#8c95a0"
+                stroke-width="1.5"
+              />
+              <text
+                x="180"
+                y="283"
+                fill="#ffffff"
+                font-family="sans-serif"
+                font-size="13"
+                font-weight="bold"
+                text-anchor="middle"
+              >
+                BLOCO 1: ROTAS EM DESTAQUE
+              </text>
+              <rect
+                x="36"
+                y="345"
+                width="288"
+                height="105"
+                rx="4"
+                fill="#ffffff"
+                stroke="#8c95a0"
+                stroke-width="1.5"
+              />
+              <text
+                x="180"
+                y="402"
+                fill="#0b0c0e"
+                font-family="sans-serif"
+                font-size="13"
+                font-weight="bold"
+                text-anchor="middle"
+              >
+                BLOCO 2: TIPOS DE PASSEIO
+              </text>
+              <rect
+                x="36"
+                y="464"
+                width="288"
+                height="72"
+                rx="4"
+                fill="#24282e"
+                stroke="#8c95a0"
+                stroke-width="1.5"
+              />
+              <text
+                x="180"
+                y="505"
+                fill="#ffffff"
+                font-family="sans-serif"
+                font-size="13"
+                font-weight="bold"
+                text-anchor="middle"
+              >
+                BLOCO 3: DICAS RÁPIDAS
+              </text>
+              <rect
+                x="36"
+                y="550"
+                width="288"
+                height="38"
+                rx="3"
+                fill="#ffffff"
+              />
+              <text
+                x="180"
+                y="574"
+                fill="#0b0c0e"
+                font-family="sans-serif"
+                font-size="12"
+                font-weight="bold"
+                text-anchor="middle"
+              >
+                FOOTER
+              </text>
+            </svg>
+            <figcaption>Visualização Móvel (Mobile)</figcaption>
           </figure>
+
           <figure class="box-wireframe">
-            <img
-              src="imagens/wireframe-desktop.svg"
-              alt="Wireframe da página inicial em visualização maior"
-            />
-            <figcaption>Wireframe — Visualização Maior (Desktop)</figcaption>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 800 500"
+              width="800"
+              height="500"
+              role="img"
+              aria-label="Wireframe da página inicial no computador"
+            >
+              <rect width="800" height="500" fill="#16181c" />
+              <rect
+                x="24"
+                y="18"
+                width="752"
+                height="464"
+                rx="8"
+                fill="#0b0c0e"
+                stroke="#ffffff"
+                stroke-width="2"
+              />
+              <rect
+                x="44"
+                y="36"
+                width="712"
+                height="46"
+                rx="3"
+                fill="#ffffff"
+              />
+              <text
+                x="400"
+                y="64"
+                fill="#0b0c0e"
+                font-family="sans-serif"
+                font-size="14"
+                font-weight="bold"
+                text-anchor="middle"
+              >
+                HEADER / NAVEGAÇÃO HORIZONTAL
+              </text>
+              <rect
+                x="44"
+                y="96"
+                width="712"
+                height="130"
+                rx="4"
+                fill="#ffffff"
+                stroke="#8c95a0"
+                stroke-width="1.5"
+              />
+              <rect x="44" y="96" width="712" height="12" fill="#24282e" />
+              <text
+                x="400"
+                y="152"
+                fill="#0b0c0e"
+                font-family="sans-serif"
+                font-size="17"
+                font-weight="bold"
+                text-anchor="middle"
+              >
+                SEÇÃO PRINCIPAL / DESTAQUE DO PROJETO
+              </text>
+              <text
+                x="400"
+                y="178"
+                fill="#24282e"
+                font-family="sans-serif"
+                font-size="13"
+                text-anchor="middle"
+              >
+                Apresentação clara, resumo de rotas e ação principal
+              </text>
+              <rect
+                x="44"
+                y="242"
+                width="226"
+                height="158"
+                rx="4"
+                fill="#24282e"
+                stroke="#8c95a0"
+                stroke-width="1.5"
+              />
+              <text
+                x="157"
+                y="325"
+                fill="#ffffff"
+                font-family="sans-serif"
+                font-size="13"
+                font-weight="bold"
+                text-anchor="middle"
+              >
+                COLUNA 1: PRAIAS &amp; LITORAL
+              </text>
+              <rect
+                x="287"
+                y="242"
+                width="226"
+                height="158"
+                rx="4"
+                fill="#ffffff"
+                stroke="#8c95a0"
+                stroke-width="1.5"
+              />
+              <text
+                x="400"
+                y="325"
+                fill="#0b0c0e"
+                font-family="sans-serif"
+                font-size="13"
+                font-weight="bold"
+                text-anchor="middle"
+              >
+                COLUNA 2: ROTAS CULTURAIS
+              </text>
+              <rect
+                x="530"
+                y="242"
+                width="226"
+                height="158"
+                rx="4"
+                fill="#24282e"
+                stroke="#8c95a0"
+                stroke-width="1.5"
+              />
+              <text
+                x="643"
+                y="325"
+                fill="#ffffff"
+                font-family="sans-serif"
+                font-size="13"
+                font-weight="bold"
+                text-anchor="middle"
+              >
+                COLUNA 3: NATUREZA &amp; TRILHAS
+              </text>
+              <rect
+                x="44"
+                y="416"
+                width="712"
+                height="44"
+                rx="3"
+                fill="#ffffff"
+              />
+              <text
+                x="400"
+                y="443"
+                fill="#0b0c0e"
+                font-family="sans-serif"
+                font-size="13"
+                font-weight="bold"
+                text-anchor="middle"
+              >
+                FOOTER
+              </text>
+            </svg>
+            <figcaption>Visualização Maior (Desktop)</figcaption>
           </figure>
         </div>
       </section>
@@ -179,10 +444,7 @@
 
     <footer class="rodape-documento">
       <div class="container">
-        <p>
-          &copy; 2026 | Eduardo David Barbosa Lucena de Veras | Recife, PE,
-          Brasil
-        </p>
+        <p>&copy; 2026 | Eduardo David Barbosa Lucena de Veras | Recife, PE</p>
       </div>
     </footer>
   </body>

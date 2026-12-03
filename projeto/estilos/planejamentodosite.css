@@ -125,6 +125,7 @@ body {
   background-color: var(--cor-preto-superficie);
 }
 
+.box-wireframe svg,
 .box-wireframe img {
   display: block;
   width: 100%;
