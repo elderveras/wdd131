@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Revisão de Produto: Cases de iPhone</title>
+    <meta
+      name="description"
+      content="Envie sua avaliação sobre cases de iPhone com modelo, nota, data de uso, recursos, observações e seu nome."
+    />
+    <meta name="author" content="Eduardo David Barbosa Lucena de Veras" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="estilos/formulario.css" />
+    <link rel="stylesheet" href="estilos/formulario-grande.css" />
+    <script src="scripts/formulario.js" defer></script>
+  </head>
+  <body>
+    <header class="topo-site">
+      <div class="container-topo">
+        <a href="formulario.html" class="marca-site">Cases de iPhone</a>
+        <nav aria-label="Navegação principal">
+          <ul class="lista-nav">
+            <li><a href="formulario.html" class="ativo">Formulário</a></li>
+            <li><a href="avaliacao.html">Avaliações Salvas</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="conteudo-principal">
+      <section class="cabecalho-editorial" aria-labelledby="titulo-principal">
+        <div class="coluna-destaque">
+          <span class="selo-bordo">Revisão de Produto</span>
+          <h1 id="titulo-principal">AVALIAÇÃO DE CASES DE IPHONE</h1>
+          <p class="texto-apoio">
+            Registre sua experiência com o modelo do case, nota geral, data de
+            uso e recursos observados no dia a dia.
+          </p>
+        </div>
+        <div class="cartao-metrica-preto">
+          <span class="rotulo-cartao">PADRÃO DE AVALIAÇÃO</span>
+          <strong class="valor-cartao">1 A 5</strong>
+          <p class="legenda-cartao">
+            Nota, data, recursos e comentários salvos localmente.
+          </p>
+        </div>
+      </section>
+
+      <form
+        id="form-avaliacao"
+        class="caixa-formulario"
+        method="get"
+        action="avaliacao.html"
+      >
+        <div class="campo-grupo">
+          <label for="modelo-capa">Modelo do case</label>
+          <select id="modelo-capa" name="modeloCapa" required>
+            <option value="">Escolha um modelo de case...</option>
+            <option value="Silicone Fosco">Silicone Fosco</option>
+            <option value="Acrílica Transparente">Acrílica Transparente</option>
+            <option value="Couro Sintético">Couro Sintético</option>
+            <option value="Anti-Queda Reforçada">Anti-Queda Reforçada</option>
+          </select>
+        </div>
+
+        <fieldset class="grupo-escolha">
+          <legend>Nota geral do case (1 a 5)</legend>
+          <div class="grade-escolhas">
+            <label class="item-escolha" for="nota-1">
+              <input
+                type="radio"
+                id="nota-1"
+                name="notaGeral"
+                value="1"
+                required
+              />
+              <span>1 — Muito ruim</span>
+            </label>
+            <label class="item-escolha" for="nota-2">
+              <input type="radio" id="nota-2" name="notaGeral" value="2" />
+              <span>2 — Ruim</span>
+            </label>
+            <label class="item-escolha" for="nota-3">
+              <input type="radio" id="nota-3" name="notaGeral" value="3" />
+              <span>3 — Regular</span>
+            </label>
+            <label class="item-escolha" for="nota-4">
+              <input type="radio" id="nota-4" name="notaGeral" value="4" />
+              <span>4 — Boa</span>
+            </label>
+            <label class="item-escolha" for="nota-5">
+              <input type="radio" id="nota-5" name="notaGeral" value="5" />
+              <span>5 — Excelente</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="campo-grupo">
+          <label for="data-avaliacao">Data da avaliação ou uso do case</label>
+          <input
+            type="date"
+            id="data-avaliacao"
+            name="dataAvaliacao"
+            required
+          />
+        </div>
+
+        <fieldset class="grupo-escolha">
+          <legend>Recursos presentes nos cases</legend>
+          <div class="grade-escolhas">
+            <label class="item-escolha" for="rec-pegada">
+              <input
+                type="checkbox"
+                id="rec-pegada"
+                name="recursos"
+                value="Pegada firme"
+              />
+              <span>Pegada firme</span>
+            </label>
+            <label class="item-escolha" for="rec-camera">
+              <input
+                type="checkbox"
+                id="rec-camera"
+                name="recursos"
+                value="Borda alta na câmera"
+              />
+              <span>Borda alta na câmera</span>
+            </label>
+            <label class="item-escolha" for="rec-botoes">
+              <input
+                type="checkbox"
+                id="rec-botoes"
+                name="recursos"
+                value="Botões responsivos"
+              />
+              <span>Botões responsivos</span>
+            </label>
+            <label class="item-escolha" for="rec-limpeza">
+              <input
+                type="checkbox"
+                id="rec-limpeza"
+                name="recursos"
+                value="Fácil de limpar"
+              />
+              <span>Fácil de limpar</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="campo-grupo">
+          <label for="nome-usuario">Seu nome</label>
+          <input
+            type="text"
+            id="nome-usuario"
+            name="nomeUsuario"
+            placeholder="Digite seu nome"
+            required
+          />
+        </div>
+
+        <div class="campo-grupo">
+          <label for="observacoes">Observações sobre o case</label>
+          <textarea
+            id="observacoes"
+            name="observacoes"
+            rows="4"
+            placeholder="Conte como foi o encaixe, a espessura e a proteção do case."
+          ></textarea>
+        </div>
+
+        <div class="area-botao">
+          <button type="submit" class="botao-bordo">Enviar Avaliação</button>
+        </div>
+      </form>
+    </main>
+
+    <footer class="rodape-site">
+      <p>
+        &copy; <span id="ano-atual"></span> | Eduardo David Barbosa Lucena de
+        Veras | Recife, PE, Brasil
+      </p>
+      <p id="ultima-modificacao"></p>
+    </footer>
+  </body>
+</html>

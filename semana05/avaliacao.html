@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Revisão de Produto: Avaliações de Cases de iPhone</title>
+    <meta
+      name="description"
+      content="Veja o total de avaliações de cases de iPhone salvas neste navegador e os detalhes do último envio."
+    />
+    <meta name="author" content="Eduardo David Barbosa Lucena de Veras" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="estilos/formulario.css" />
+    <link rel="stylesheet" href="estilos/formulario-grande.css" />
+    <script src="scripts/avaliacao.js" defer></script>
+  </head>
+  <body>
+    <header class="topo-site">
+      <div class="container-topo">
+        <a href="formulario.html" class="marca-site">Cases de iPhone</a>
+        <nav aria-label="Navegação principal">
+          <ul class="lista-nav">
+            <li><a href="formulario.html">Formulário</a></li>
+            <li>
+              <a href="avaliacao.html" class="ativo">Avaliações Salvas</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="conteudo-principal">
+      <section class="cabecalho-editorial" aria-labelledby="titulo-resultado">
+        <div class="coluna-destaque">
+          <span class="selo-bordo">Resumo Salvo</span>
+          <h1 id="titulo-resultado">AVALIAÇÕES DE CASES DE IPHONE</h1>
+          <p class="texto-apoio">
+            Acompanhe o último case avaliado e o histórico salvo neste
+            navegador.
+          </p>
+        </div>
+        <div class="cartao-metrica-bordo">
+          <span class="rotulo-cartao">TOTAL SALVO</span>
+          <strong id="contador-avaliacoes" class="valor-cartao">0</strong>
+          <p class="legenda-cartao">Avaliações de cases registradas.</p>
+        </div>
+      </section>
+
+      <section class="bloco-secao" aria-labelledby="titulo-ultimo">
+        <h2 id="titulo-ultimo">Última Avaliação de Case</h2>
+        <div id="resumo-envio" class="caixa-escura">
+          <p>Nenhuma avaliação de case registrada ainda.</p>
+        </div>
+        <div class="area-botoes-acao">
+          <a href="formulario.html" class="botao-bordo">Nova Avaliação</a>
+          <button type="button" id="btn-limpar" class="botao-borda-preta">
+            Limpar Avaliações
+          </button>
+        </div>
+      </section>
+
+      <section class="bloco-secao" aria-labelledby="titulo-lista">
+        <h2 id="titulo-lista">Histórico de Cases Avaliados</h2>
+        <ul id="lista-avaliacoes" class="lista-avaliacoes"></ul>
+      </section>
+    </main>
+
+    <footer class="rodape-site">
+      <p>
+        &copy; <span id="ano-atual"></span> | Eduardo David Barbosa Lucena de
+        Veras | Recife, PE, Brasil
+      </p>
+      <p id="ultima-modificacao"></p>
+    </footer>
+  </body>
+</html>
