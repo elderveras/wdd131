@@ -3,122 +3,192 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Guia de Rotas — Preparação e Segurança | Rotas do Nordeste</title>
+    <title>Guia &amp; Dicas — Rotas &amp; Passeios</title>
     <meta
       name="description"
-      content="Orientações de hidratação, proteção solar, calçados adequados e planejamento de horário para trilhas e caminhadas."
+      content="Dicas práticas de hidratação, horários ideais e tabela comparativa de distância e dificuldade das rotas em Pernambuco."
     />
     <meta name="author" content="Eduardo David Barbosa Lucena de Veras" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="estilos/estilo.css" />
-    <link rel="stylesheet" href="estilos/estilo-grande.css" />
     <script src="scripts/principal.js" defer></script>
   </head>
   <body>
-    <header class="topo-site">
-      <div class="barra-topo">
-        <a href="index.html" class="marca-site">Rotas do Nordeste</a>
+    <header class="cabecalho-site">
+      <div class="container cabecalho-conteudo">
+        <a href="index.html" class="marca-site">Rotas &amp; Passeios</a>
         <button
           type="button"
           id="btn-menu"
           class="btn-menu"
-          aria-label="Abrir ou fechar menu de navegação"
           aria-expanded="false"
           aria-controls="nav-principal"
+          aria-label="Abrir menu de navegação"
         >
-          ☰
+          &#9776;
         </button>
+        <nav
+          id="nav-principal"
+          class="nav-principal"
+          aria-label="Menu principal"
+        >
+          <a href="index.html">Início</a>
+          <a href="guia.html" class="ativo">Guia &amp; Dicas</a>
+          <a href="avaliacao.html">Avaliar Passeio</a>
+        </nav>
       </div>
-
-      <nav
-        id="nav-principal"
-        class="nav-principal"
-        aria-label="Navegação principal"
-      >
-        <ul class="lista-nav">
-          <li><a href="index.html">Início</a></li>
-          <li><a href="guia.html" class="ativo">Guia de Rotas</a></li>
-          <li><a href="avaliacao.html">Avaliar Rota</a></li>
-        </ul>
-      </nav>
     </header>
 
-    <main class="conteudo-principal">
-      <h1 id="titulo-guia">Guia de Preparação para Rotas</h1>
-
-      <section class="cartao-guia" aria-labelledby="titulo-essenciais">
-        <h2 id="titulo-essenciais">Cuidados Básicos Antes de Iniciar</h2>
-        <ul class="lista-essenciais">
-          <li>
-            <strong>Hidratação constante:</strong> leve água suficiente
-            considerando o calor e a umidade da região.
-          </li>
-          <li>
-            <strong>Proteção contra o sol:</strong> utilize protetor solar, boné
-            ou viseira e roupas leves.
-          </li>
-          <li>
-            <strong>Calçado firme:</strong> escolha calçado com boa aderência
-            para asfalto, areia compactada ou trilha.
-          </li>
-          <li>
-            <strong>Janela de horário:</strong> prefira saídas no início da
-            manhã ou no fim da tarde em trechos abertos.
-          </li>
-        </ul>
+    <main class="container conteudo-principal">
+      <section class="cartao cartao-lado-a-lado" aria-labelledby="titulo-guia">
+        <div>
+          <span class="etiqueta">Hidratação &amp; Segurança</span>
+          <h1 id="titulo-guia">
+            Cuidados Essenciais Antes de Iniciar Sua Rota
+          </h1>
+          <p>
+            O clima quente do litoral e as subidas em áreas de serra pedem
+            planejamento simples para aproveitar todo o trajeto com energia.
+          </p>
+          <ul class="lista-detalhes">
+            <li>
+              <strong>Hidratação constante:</strong> leve água fresca e
+              aproveite pontos de parada com água de coco natural.
+            </li>
+            <li>
+              <strong>Horário estratégico:</strong> priorize saídas entre 6h30 e
+              9h30 para evitar sol forte e encontrar melhor iluminação.
+            </li>
+            <li>
+              <strong>Vestuário leve:</strong> use calçado aderente, protetor
+              solar, chapéu ou boné e roupas respiráveis.
+            </li>
+          </ul>
+        </div>
+        <div class="midia-cartao">
+          <img
+            src="imagens/guia-hidratacao-coco.webp"
+            alt="Coco verde gelado com canudo e respingos de água fresca"
+            width="600"
+            height="400"
+          />
+        </div>
       </section>
 
-      <section class="cartao-guia" aria-labelledby="titulo-tabela-rotas">
-        <h2 id="titulo-tabela-rotas">Comparativo de Percursos</h2>
-        <div class="envoltorio-tabela">
+      <section class="cartao" aria-labelledby="titulo-tabela">
+        <span class="etiqueta">Comparativo Técnico</span>
+        <h2 id="titulo-tabela">Distância, Duração e Nível de Cada Roteiro</h2>
+        <p>
+          Compare rapidamente os seis percursos principais para escolher o que
+          melhor combina com seu ritmo.
+        </p>
+
+        <div class="tabela-container">
           <table class="tabela-rotas">
-            <caption>
-              Resumo de distância, categoria e nível de esforço dos percursos.
-            </caption>
             <thead>
               <tr>
-                <th scope="col">Rota</th>
-                <th scope="col">Tipo</th>
-                <th scope="col">Distância (km)</th>
-                <th scope="col">Esforço</th>
+                <th>Roteiro</th>
+                <th>Ambiente</th>
+                <th>Distância</th>
+                <th>Tempo Médio</th>
+                <th>Nível</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>Orla e Farol de Olinda</td>
-                <td>Costeira</td>
-                <td class="num">5.4</td>
+                <td>Praia &amp; Histórico</td>
+                <td>5,4 km</td>
+                <td>1h 30min</td>
                 <td>Leve</td>
               </tr>
               <tr>
                 <td>Mirante do Brejo</td>
-                <td>Serra</td>
-                <td class="num">8.2</td>
+                <td>Serra &amp; Altitude</td>
+                <td>8,2 km</td>
+                <td>2h 50min</td>
                 <td>Moderado</td>
               </tr>
               <tr>
                 <td>Reserva dos Mangues</td>
-                <td>Costeira</td>
-                <td class="num">4.1</td>
+                <td>Estuário &amp; Trilha</td>
+                <td>4,1 km</td>
+                <td>1h 10min</td>
                 <td>Leve</td>
+              </tr>
+              <tr>
+                <td>Trilha das Falésias</td>
+                <td>Litoral &amp; Areia</td>
+                <td>6,8 km</td>
+                <td>2h 15min</td>
+                <td>Moderado</td>
+              </tr>
+              <tr>
+                <td>Caminhada do Engenho</td>
+                <td>Rural &amp; Mata</td>
+                <td>5,8 km</td>
+                <td>1h 45min</td>
+                <td>Leve a Moderado</td>
+              </tr>
+              <tr>
+                <td>Passarela Costeira</td>
+                <td>Orla Plana</td>
+                <td>3,5 km</td>
+                <td>55min</td>
+                <td>Muito Leve</td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
+
+      <section
+        class="cartao cartao-lado-a-lado"
+        aria-labelledby="titulo-cultura"
+      >
+        <div>
+          <span class="etiqueta">Roteiro Histórico</span>
+          <h2 id="titulo-cultura">Combinando Litoral e Centro Histórico</h2>
+          <p>
+            Em Olinda e no Recife Antigo, você pode unir caminhada leve à
+            beira-mar com paradas em mirantes, igrejas centenárias e feiras de
+            artesanato local.
+          </p>
+          <div class="grupo-botoes">
+            <a href="index.html#catalogo-rotas" class="btn-acao"
+              >Voltar às Rotas</a
+            >
+            <a href="avaliacao.html" class="btn-acao"
+              >Compartilhar Experiência</a
+            >
+          </div>
+        </div>
+        <div class="midia-cartao">
+          <img
+            src="imagens/rota-olinda.webp"
+            alt="Placa turística colorida com vista panorâmica do Sítio Histórico de Olinda e mar ao fundo"
+            width="600"
+            height="400"
+            loading="lazy"
+          />
+        </div>
+      </section>
     </main>
 
     <footer class="rodape-site">
-      <p>
-        &copy; <span id="ano-atual"></span> | Eduardo David Barbosa Lucena de
-        Veras | Recife, PE, Brasil
-      </p>
-      <p id="ultima-modificacao"></p>
+      <div class="container">
+        <p class="rodape-info">
+          &copy; <span id="ano-atual">2026</span> | Eduardo David Barbosa Lucena
+          de Veras |
+          <a href="referencias.html">Referências das Imagens</a>
+        </p>
+        <p id="ultima-modificacao" class="ultima-modificacao"></p>
+      </div>
     </footer>
   </body>
 </html>

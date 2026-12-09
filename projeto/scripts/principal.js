@@ -1,3 +1,5 @@
+const CHAVE_FAVORITAS = "rotasNordesteFavoritas";
+
 const rotas = [
   {
     id: "orla-olinda",
@@ -17,7 +19,7 @@ const rotas = [
     duracao: "2h 50min",
     imagem: "imagens/rota-brejo.webp",
     descricao:
-      "Percurso em área de altitude com clima mais ameno, vegetação fechada e subidas moderadas.",
+      "Percurso em área de altitude com clima mais ameno, casario tradicional e subidas moderadas.",
   },
   {
     id: "reserva-mangues",
@@ -27,7 +29,7 @@ const rotas = [
     duracao: "1h 10min",
     imagem: "imagens/rota-mangue.webp",
     descricao:
-      "Trilha curta e sombreada margeando o estuário, ideal para observação de aves.",
+      "Trilha sombreada margeando o estuário, ideal para observação da natureza local.",
   },
   {
     id: "trilha-falesias",
@@ -57,9 +59,36 @@ const rotas = [
     duracao: "55min",
     imagem: "imagens/rota-passarela.webp",
     descricao:
-      "Passeio leve de curta distância com acesso simples e piso regular.",
+      "Passeio leve de curta distância com acesso simples e vista ampla do litoral.",
   },
 ];
+
+let filtroAtual = "todas";
+
+function carregarFavoritas() {
+  const bruto = localStorage.getItem(CHAVE_FAVORITAS);
+  if (!bruto) {
+    return [];
+  }
+  const dados = JSON.parse(bruto);
+  return Array.isArray(dados) ? dados : [];
+}
+
+function salvarFavoritas(listaIds) {
+  localStorage.setItem(CHAVE_FAVORITAS, JSON.stringify(listaIds));
+}
+
+function alternarFavorita(idRota) {
+  const favoritas = carregarFavoritas();
+  const jaExiste = favoritas.includes(idRota);
+
+  const atualizada = jaExiste
+    ? favoritas.filter((id) => id !== idRota)
+    : [...favoritas, idRota];
+
+  salvarFavoritas(atualizada);
+  renderizarRotas(filtroAtual);
+}
 
 function configurarMenuMobile() {
   const botaoMenu = document.querySelector("#btn-menu");
@@ -83,24 +112,17 @@ function filtrarRotas(categoria) {
     return rotas.filter((rota) => rota.categoria === "serra");
   } else if (categoria === "curta") {
     return rotas.filter((rota) => rota.distanciaKm <= 6);
+  } else if (categoria === "favoritas") {
+    const favoritas = carregarFavoritas();
+    return rotas.filter((rota) => favoritas.includes(rota.id));
   } else {
     return rotas;
   }
 }
 
-function criarCartaoRota(rota, indice) {
+function criarCartaoRota(rota, indice, favoritas) {
   const artigo = document.createElement("article");
-  artigo.className = "cartao-rota";
-
-  const img = document.createElement("img");
-  img.src = rota.imagem;
-  img.alt = `Vista do percurso ${rota.nome}`;
-  img.width = 600;
-  img.height = 400;
-
-  if (indice >= 2) {
-    img.loading = "lazy";
-  }
+  artigo.className = "cartao cartao-rota-item";
 
   const corpo = document.createElement("div");
   corpo.className = "cartao-rota-corpo";
@@ -113,11 +135,38 @@ function criarCartaoRota(rota, indice) {
   meta.textContent = `${rota.distanciaKm} km • ${rota.duracao}`;
 
   const desc = document.createElement("p");
-  desc.className = "desc-rota";
   desc.textContent = `${rota.descricao}`;
 
-  corpo.append(titulo, meta, desc);
-  artigo.append(img, corpo);
+  const ehFavorita = favoritas.includes(rota.id);
+  const botaoFav = document.createElement("button");
+  botaoFav.type = "button";
+  botaoFav.className = ehFavorita
+    ? "btn-favoritar favoritada"
+    : "btn-favoritar";
+  botaoFav.textContent = ehFavorita
+    ? "★ Salva nos Favoritos"
+    : "☆ Favoritar Rota";
+  botaoFav.addEventListener("click", () => {
+    alternarFavorita(rota.id);
+  });
+
+  corpo.append(titulo, meta, desc, botaoFav);
+
+  const midia = document.createElement("div");
+  midia.className = "midia-rota";
+
+  const img = document.createElement("img");
+  img.src = `${rota.imagem}`;
+  img.alt = `Vista do percurso ${rota.nome}`;
+  img.width = 600;
+  img.height = 400;
+
+  if (indice >= 2) {
+    img.loading = "lazy";
+  }
+
+  midia.appendChild(img);
+  artigo.append(corpo, midia);
   return artigo;
 }
 
@@ -129,15 +178,30 @@ function renderizarRotas(categoria = "todas") {
     return;
   }
 
+  filtroAtual = categoria;
   const listaFiltrada = filtrarRotas(categoria);
+  const favoritas = carregarFavoritas();
   grade.innerHTML = "";
 
-  listaFiltrada.forEach((rota, indice) => {
-    grade.appendChild(criarCartaoRota(rota, indice));
-  });
+  if (listaFiltrada.length === 0) {
+    const avisoBox = document.createElement("div");
+    avisoBox.className = "cartao";
+    const aviso = document.createElement("p");
+    aviso.textContent = `Nenhuma rota encontrada no filtro "${categoria}".`;
+    avisoBox.appendChild(aviso);
+    grade.appendChild(avisoBox);
+  } else {
+    listaFiltrada.forEach((rota, indice) => {
+      grade.appendChild(criarCartaoRota(rota, indice, favoritas));
+    });
+  }
 
   if (resumo) {
-    resumo.textContent = `Exibindo ${listaFiltrada.length} rota(s) no filtro "${categoria}".`;
+    const nomesExibidos = listaFiltrada.map((item) => item.nome).join(", ");
+    resumo.textContent =
+      listaFiltrada.length > 0
+        ? `Exibindo ${listaFiltrada.length} rota(s): ${nomesExibidos}.`
+        : `Exibindo 0 rota(s) no filtro "${categoria}".`;
   }
 }
 

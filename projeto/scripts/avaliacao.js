@@ -55,7 +55,7 @@ function renderizarHistorico() {
   if (avaliacoes.length === 0) {
     const vazio = document.createElement("li");
     vazio.className = "item-avaliacao";
-    vazio.textContent = "Nenhuma avaliação salva neste navegador ainda.";
+    vazio.textContent = `Nenhuma avaliação salva neste navegador ainda.`;
     listaEl.appendChild(vazio);
     return;
   }
@@ -68,7 +68,9 @@ function renderizarHistorico() {
     titulo.textContent = `${item.rota} — Nota ${item.nota}/5`;
 
     const autor = document.createElement("p");
-    autor.textContent = `Enviado por ${item.nome}`;
+    autor.textContent = item.dataVisita
+      ? `Enviado por ${item.nome} em ${item.dataVisita}`
+      : `Enviado por ${item.nome}`;
 
     li.append(titulo, autor);
 
@@ -94,17 +96,19 @@ function configurarFormulario() {
     const nomeInput = document.querySelector("#nome-visitante");
     const rotaSelect = document.querySelector("#rota-selecionada");
     const notaSelect = document.querySelector("#nota-rota");
+    const dataInput = document.querySelector("#data-visita");
     const comentarioInput = document.querySelector("#comentario-rota");
 
     const nome = nomeInput ? nomeInput.value.trim() : "";
     const rota = rotaSelect ? rotaSelect.value : "";
     const nota = notaSelect ? notaSelect.value : "";
+    const dataVisita = dataInput ? dataInput.value : "";
     const comentario = comentarioInput ? comentarioInput.value.trim() : "";
 
     if (!nome || !rota || !nota) {
       mostrarMensagem(
-        "Preencha seu nome, a rota e a nota antes de salvar.",
-        "erro",
+        `Preencha seu nome, a rota e a nota antes de salvar.`,
+        `erro`,
       );
       return;
     }
@@ -113,6 +117,7 @@ function configurarFormulario() {
       nome: nome,
       rota: rota,
       nota: nota,
+      dataVisita: dataVisita,
       comentario: comentario,
     };
 
@@ -121,7 +126,7 @@ function configurarFormulario() {
     salvarAvaliacoes(atual);
 
     form.reset();
-    mostrarMensagem(`Avaliação para "${rota}" salva com sucesso.`, "sucesso");
+    mostrarMensagem(`Avaliação para "${rota}" salva com sucesso.`, `sucesso`);
     renderizarHistorico();
   });
 }
@@ -134,7 +139,7 @@ function configurarLimpeza() {
 
   botaoLimpar.addEventListener("click", () => {
     localStorage.removeItem(CHAVE_STORAGE);
-    mostrarMensagem("Histórico de avaliações removido.", "sucesso");
+    mostrarMensagem(`Histórico de avaliações removido.`, `sucesso`);
     renderizarHistorico();
   });
 }

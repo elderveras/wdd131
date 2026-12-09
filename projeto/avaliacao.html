@@ -3,75 +3,90 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Avaliação de Rota — Rotas do Nordeste</title>
+    <title>Avaliar Passeio — Rotas &amp; Passeios</title>
     <meta
       name="description"
-      content="Envie sua avaliação sobre um percurso e consulte as avaliações registradas no armazenamento local do navegador."
+      content="Registre sua avaliação, nota e comentários sobre os passeios realizados em Pernambuco."
     />
     <meta name="author" content="Eduardo David Barbosa Lucena de Veras" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="estilos/estilo.css" />
-    <link rel="stylesheet" href="estilos/estilo-grande.css" />
     <script src="scripts/avaliacao.js" defer></script>
   </head>
   <body>
-    <header class="topo-site">
-      <div class="barra-topo">
-        <a href="index.html" class="marca-site">Rotas do Nordeste</a>
+    <header class="cabecalho-site">
+      <div class="container cabecalho-conteudo">
+        <a href="index.html" class="marca-site">Rotas &amp; Passeios</a>
         <button
           type="button"
           id="btn-menu"
           class="btn-menu"
-          aria-label="Abrir ou fechar menu de navegação"
           aria-expanded="false"
           aria-controls="nav-principal"
+          aria-label="Abrir menu de navegação"
         >
-          ☰
+          &#9776;
         </button>
+        <nav
+          id="nav-principal"
+          class="nav-principal"
+          aria-label="Menu principal"
+        >
+          <a href="index.html">Início</a>
+          <a href="guia.html">Guia &amp; Dicas</a>
+          <a href="avaliacao.html" class="ativo">Avaliar Passeio</a>
+        </nav>
       </div>
-
-      <nav
-        id="nav-principal"
-        class="nav-principal"
-        aria-label="Navegação principal"
-      >
-        <ul class="lista-nav">
-          <li><a href="index.html">Início</a></li>
-          <li><a href="guia.html">Guia de Rotas</a></li>
-          <li><a href="avaliacao.html" class="ativo">Avaliar Rota</a></li>
-        </ul>
-      </nav>
     </header>
 
-    <main class="conteudo-principal">
-      <h1 id="titulo-avaliacao">Avaliar Rota</h1>
+    <main class="container conteudo-principal">
+      <section
+        class="cartao cartao-lado-a-lado"
+        aria-labelledby="titulo-avaliacao"
+      >
+        <div>
+          <span class="etiqueta">Opinião do Visitante</span>
+          <h1 id="titulo-avaliacao">Registre Sua Experiência nas Rotas</h1>
+          <p>
+            Já percorreu alguma das nossas trilhas, praias ou mirantes? Envie
+            sua nota e dica prática para manter seu histórico salvo neste
+            navegador.
+          </p>
+        </div>
+        <div class="midia-cartao">
+          <img
+            src="imagens/avaliacao-praia-coco.webp"
+            alt="Coco verde com canudo apoiado em guarda-corpo de madeira com coqueiros e mar ao fundo"
+            width="600"
+            height="400"
+          />
+        </div>
+      </section>
 
-      <section class="cartao-formulario" aria-labelledby="titulo-form">
-        <h2 id="titulo-form">Registrar Experiência</h2>
+      <section class="cartao" aria-labelledby="titulo-form">
+        <span class="etiqueta">Formulário de Avaliação</span>
+        <h2 id="titulo-form">Preencha os Dados do Passeio</h2>
 
         <form id="form-avaliacao" class="formulario-rota" novalidate>
-          <div class="campo-grupo">
-            <label for="nome-visitante"
-              >Seu nome <span class="obrigatorio">*</span></label
-            >
+          <div class="campo-form">
+            <label for="nome-visitante">Seu Nome *</label>
             <input
               type="text"
               id="nome-visitante"
-              name="nomeVisitante"
+              name="nome"
+              placeholder="Ex.: Eduardo Veras"
               required
             />
           </div>
 
-          <div class="campo-grupo">
-            <label for="rota-selecionada"
-              >Rota visitada <span class="obrigatorio">*</span></label
-            >
-            <select id="rota-selecionada" name="rotaSelecionada" required>
+          <div class="campo-form">
+            <label for="rota-selecionada">Roteiro Visitado *</label>
+            <select id="rota-selecionada" name="rota" required>
               <option value="">Selecione uma rota...</option>
               <option value="Orla e Farol de Olinda">
                 Orla e Farol de Olinda
@@ -79,66 +94,75 @@
               <option value="Mirante do Brejo">Mirante do Brejo</option>
               <option value="Reserva dos Mangues">Reserva dos Mangues</option>
               <option value="Trilha das Falésias">Trilha das Falésias</option>
+              <option value="Caminhada do Engenho">Caminhada do Engenho</option>
+              <option value="Passarela Costeira">Passarela Costeira</option>
             </select>
           </div>
 
-          <div class="campo-grupo">
-            <label for="nota-rota"
-              >Nota geral (1 a 5) <span class="obrigatorio">*</span></label
-            >
-            <select id="nota-rota" name="notaRota" required>
-              <option value="">Escolha uma nota...</option>
+          <div class="campo-form">
+            <label for="nota-rota">Nota do Passeio (1 a 5) *</label>
+            <select id="nota-rota" name="nota" required>
+              <option value="">Escolha a nota...</option>
               <option value="5">5 — Excelente</option>
-              <option value="4">4 — Muito boa</option>
-              <option value="3">3 — Boa</option>
+              <option value="4">4 — Muito Bom</option>
+              <option value="3">3 — Bom</option>
               <option value="2">2 — Regular</option>
-              <option value="1">1 — Fraca</option>
+              <option value="1">1 — Precisa Melhorar</option>
             </select>
           </div>
 
-          <div class="campo-grupo">
-            <label for="comentario-rota">Observações sobre o percurso</label>
+          <div class="campo-form">
+            <label for="data-visita">Data da Visita (opcional)</label>
+            <input type="date" id="data-visita" name="dataVisita" />
+          </div>
+
+          <div class="campo-form">
+            <label for="comentario-rota">Comentário ou Dica (opcional)</label>
             <textarea
               id="comentario-rota"
-              name="comentarioRota"
+              name="comentario"
               rows="4"
+              placeholder="Conte como foi o horário, a estrutura ou o visual do passeio..."
             ></textarea>
           </div>
 
-          <p
-            id="mensagem-retorno"
-            class="mensagem-retorno"
-            role="status"
-            aria-live="polite"
-          ></p>
-
-          <button type="submit" class="botao-acao">Salvar Avaliação</button>
+          <div class="grupo-botoes">
+            <button type="submit" class="btn-acao">Salvar Avaliação</button>
+            <button
+              type="button"
+              id="btn-limpar-avaliacoes"
+              class="btn-secundario"
+            >
+              Limpar Histórico
+            </button>
+          </div>
         </form>
+
+        <p
+          id="mensagem-retorno"
+          class="mensagem-retorno"
+          aria-live="polite"
+        ></p>
       </section>
 
-      <section class="cartao-historico" aria-labelledby="titulo-historico">
-        <div class="cabecalho-historico">
-          <h2 id="titulo-historico">
-            Avaliações Salvas (<span id="total-avaliacoes">0</span>)
-          </h2>
-          <button
-            type="button"
-            id="btn-limpar-avaliacoes"
-            class="btn-secundario"
-          >
-            Limpar Histórico
-          </button>
-        </div>
+      <section class="cartao" aria-labelledby="titulo-historico">
+        <span class="etiqueta">Registros Salvos</span>
+        <h2 id="titulo-historico">
+          Avaliações Registradas (<span id="total-avaliacoes">0</span>)
+        </h2>
         <ul id="lista-avaliacoes" class="lista-avaliacoes"></ul>
       </section>
     </main>
 
     <footer class="rodape-site">
-      <p>
-        &copy; <span id="ano-atual"></span> | Eduardo David Barbosa Lucena de
-        Veras | Recife, PE, Brasil
-      </p>
-      <p id="ultima-modificacao"></p>
+      <div class="container">
+        <p class="rodape-info">
+          &copy; <span id="ano-atual">2026</span> | Eduardo David Barbosa Lucena
+          de Veras |
+          <a href="referencias.html">Referências das Imagens</a>
+        </p>
+        <p id="ultima-modificacao" class="ultima-modificacao"></p>
+      </div>
     </footer>
   </body>
 </html>

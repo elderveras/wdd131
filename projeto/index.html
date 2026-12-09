@@ -3,112 +3,147 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rotas do Nordeste — Guia e Avaliação de Trilhas</title>
+    <title>Rotas &amp; Passeios — Guia de Roteiros em Pernambuco</title>
     <meta
       name="description"
-      content="Guia de caminhadas costeiras, trilhas de serra e rotas curtas no Nordeste com filtros dinâmicos, carregamento lento e avaliação salva localmente."
+      content="Descubra rotas costeiras, trilhas de serra e passeios culturais em Pernambuco com filtros interativos, dicas práticas e favoritos."
     />
     <meta name="author" content="Eduardo David Barbosa Lucena de Veras" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="estilos/estilo.css" />
-    <link rel="stylesheet" href="estilos/estilo-grande.css" />
     <script src="scripts/principal.js" defer></script>
   </head>
   <body>
-    <header class="topo-site">
-      <div class="barra-topo">
-        <a href="index.html" class="marca-site">Rotas do Nordeste</a>
+    <header class="cabecalho-site">
+      <div class="container cabecalho-conteudo">
+        <a href="index.html" class="marca-site">Rotas &amp; Passeios</a>
         <button
           type="button"
           id="btn-menu"
           class="btn-menu"
-          aria-label="Abrir ou fechar menu de navegação"
           aria-expanded="false"
           aria-controls="nav-principal"
+          aria-label="Abrir menu de navegação"
         >
-          ☰
+          &#9776;
         </button>
+        <nav
+          id="nav-principal"
+          class="nav-principal"
+          aria-label="Menu principal"
+        >
+          <a href="index.html" class="ativo">Início</a>
+          <a href="guia.html">Guia &amp; Dicas</a>
+          <a href="avaliacao.html">Avaliar Passeio</a>
+        </nav>
       </div>
-
-      <nav
-        id="nav-principal"
-        class="nav-principal"
-        aria-label="Navegação principal"
-      >
-        <ul class="lista-nav">
-          <li><a href="index.html" class="ativo">Início</a></li>
-          <li><a href="guia.html">Guia de Rotas</a></li>
-          <li><a href="avaliacao.html">Avaliar Rota</a></li>
-        </ul>
-      </nav>
     </header>
 
-    <main class="conteudo-principal">
-      <section class="hero-secao" aria-labelledby="titulo-principal">
-        <div class="hero-texto">
-          <h1 id="titulo-principal">Rotas do Nordeste</h1>
+    <main class="container conteudo-principal">
+      <section class="cartao cartao-lado-a-lado" aria-labelledby="titulo-hero">
+        <div>
+          <span class="etiqueta">Roteiros Locais • Pernambuco</span>
+          <h1 id="titulo-hero">
+            Explore Praias, Trilhas e Cultura Sem Complicação
+          </h1>
           <p>
-            Consulte distâncias, tempos estimados e características de percursos
-            costeiros e de serra para planejar sua saída com clareza.
+            Reunimos passeios selecionados entre o litoral recifense, ladeiras
+            históricas e mirantes de serra para você organizar seu fim de semana
+            com clareza e praticidade.
           </p>
-          <a href="avaliacao.html" class="botao-acao">Registrar Avaliação</a>
+          <div class="grupo-botoes">
+            <a href="#catalogo-rotas" class="btn-acao">Ver Rotas Disponíveis</a>
+            <a href="guia.html" class="btn-acao">Conferir Guia Prático</a>
+          </div>
         </div>
-        <figure class="hero-figura">
+        <div class="midia-cartao">
           <img
             src="imagens/litoral-recife.webp"
-            alt="Vista panorâmica do litoral e coqueiros sob céu claro no Nordeste"
+            alt="Vista panorâmica da orla e praias do Recife em dia ensolarado"
             width="600"
             height="400"
           />
-          <figcaption>
-            Trechos costeiros e mirantes ao longo do litoral nordestino.
-          </figcaption>
-        </figure>
+        </div>
       </section>
 
-      <section class="secao-filtros" aria-labelledby="titulo-roteiros">
-        <div class="cabecalho-filtros">
-          <h2 id="titulo-roteiros">Roteiros Disponíveis</h2>
-          <div
-            class="barra-filtros"
-            role="group"
-            aria-label="Filtrar roteiros por categoria"
-          >
-            <button
-              type="button"
-              class="btn-filtro ativo"
-              data-categoria="todas"
-            >
-              Todas
-            </button>
-            <button type="button" class="btn-filtro" data-categoria="costeira">
-              Costeira
-            </button>
-            <button type="button" class="btn-filtro" data-categoria="serra">
-              Serra
-            </button>
-            <button type="button" class="btn-filtro" data-categoria="curta">
-              Até 6 km
-            </button>
-          </div>
+      <section
+        id="catalogo-rotas"
+        class="cartao"
+        aria-labelledby="titulo-catalogo"
+      >
+        <span class="etiqueta">Catálogo Interativo</span>
+        <h2 id="titulo-catalogo">Escolha Seu Próximo Passeio</h2>
+        <p>
+          Filtre os percursos por ambiente ou duração e salve suas rotas
+          favoritas diretamente no navegador.
+        </p>
+
+        <div class="grupo-botoes" role="group" aria-label="Filtrar rotas">
+          <button type="button" class="btn-filtro ativo" data-categoria="todas">
+            Todas as Rotas
+          </button>
+          <button type="button" class="btn-filtro" data-categoria="costeira">
+            Praia &amp; Litoral
+          </button>
+          <button type="button" class="btn-filtro" data-categoria="serra">
+            Serra &amp; Natureza
+          </button>
+          <button type="button" class="btn-filtro" data-categoria="curta">
+            Passeio Curto (até 6 km)
+          </button>
+          <button type="button" class="btn-filtro" data-categoria="favoritas">
+            Minhas Favoritas
+          </button>
         </div>
 
-        <p id="resumo-filtro" class="resumo-filtro"></p>
-        <div id="grade-rotas" class="grade-rotas"></div>
+        <p id="resumo-filtro" class="resumo-filtro" aria-live="polite"></p>
+      </section>
+
+      <div id="grade-rotas" class="lista-rotas-separadas"></div>
+
+      <section
+        class="cartao cartao-lado-a-lado"
+        aria-labelledby="titulo-planeje"
+      >
+        <div>
+          <span class="etiqueta">Planejamento Rápido</span>
+          <h2 id="titulo-planeje">Prepare-se Antes de Sair</h2>
+          <p>
+            Cada roteiro exige cuidados específicos com horários de maré,
+            hidratação e calçado adequado. Consulte nossa tabela comparativa ou
+            deixe sua avaliação após visitar um dos destinos.
+          </p>
+          <div class="grupo-botoes">
+            <a href="guia.html" class="btn-acao">Abrir Dicas de Preparação</a>
+            <a href="avaliacao.html" class="btn-acao">Registrar Avaliação</a>
+          </div>
+        </div>
+        <div class="midia-cartao">
+          <img
+            src="imagens/rotas.webp"
+            alt="Acessórios de praia e coco verde à beira-mar prontos para passeio"
+            width="600"
+            height="400"
+            loading="lazy"
+          />
+        </div>
       </section>
     </main>
 
     <footer class="rodape-site">
-      <p>
-        &copy; <span id="ano-atual"></span> | Eduardo David Barbosa Lucena de
-        Veras | Recife, PE, Brasil
-      </p>
-      <p id="ultima-modificacao"></p>
+      <div class="container">
+        <p class="rodape-info">
+          &copy; <span id="ano-atual">2026</span> | Eduardo David Barbosa Lucena
+          de Veras |
+          <a href="referencias.html">Referências das Imagens</a>
+        </p>
+        <p id="ultima-modificacao" class="ultima-modificacao"></p>
+      </div>
     </footer>
   </body>
 </html>
