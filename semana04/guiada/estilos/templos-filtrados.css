@@ -7,9 +7,6 @@
   --cor-texto: #1e242b;
   --cor-texto-suave: #4a5568;
   --cor-borda: #cbd5e1;
-  --cor-linha-par: #f8fafc;
-  --cor-cabecalho-tabela: #133b5c;
-  --cor-rodape-tabela: #e2e8f0;
   --fonte-titulo: "Montserrat", sans-serif;
   --fonte-corpo: "Source Sans 3", sans-serif;
 }
@@ -109,7 +106,7 @@ nav > ul a.ativo {
 .conteudo-principal {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 1.5rem 1rem 2rem;
+  padding: 1.5rem 1rem 2.5rem;
 }
 
 #titulo-secao {
@@ -117,91 +114,50 @@ nav > ul a.ativo {
   font-size: 1.6rem;
   color: var(--cor-primaria);
   text-align: center;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
 }
 
-.cartao {
+.grade-templos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.cartao-templo {
   background-color: var(--cor-superficie);
   border: 1px solid var(--cor-borda);
   border-radius: 8px;
-  padding: 1.25rem;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
 }
 
-.cartao h2 {
+.cartao-templo h2 {
   font-family: var(--fonte-titulo);
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   color: var(--cor-primaria);
-  margin-bottom: 1rem;
+  text-align: center;
+  margin-bottom: 0.35rem;
 }
 
-.envoltorio-tabela {
-  width: 100%;
-  overflow-x: auto;
-}
-
-.tabela-dados {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 640px;
-}
-
-.tabela-dados caption {
-  caption-side: bottom;
-  text-align: left;
-  font-size: 0.9rem;
-  color: var(--cor-texto-suave);
-  padding-top: 0.75rem;
-}
-
-.tabela-dados th,
-.tabela-dados td {
-  border: 1px solid var(--cor-borda);
-  padding: 0.7rem 0.85rem;
-  vertical-align: middle;
-}
-
-.tabela-dados thead th {
-  background-color: var(--cor-cabecalho-tabela);
-  color: #ffffff;
-  font-family: var(--fonte-titulo);
-  font-size: 0.9rem;
-  text-align: left;
-}
-
-.tabela-dados tbody tr:nth-child(even) {
-  background-color: var(--cor-linha-par);
-}
-
-.tabela-dados tbody tr:hover {
-  background-color: #eef4f8;
-}
-
-.numero-coluna {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-.miniatura-tabela {
-  display: block;
-  width: 120px;
-  height: 80px;
-  object-fit: cover;
-  border-radius: 4px;
-}
-
-.tabela-dados tfoot {
-  background-color: var(--cor-rodape-tabela);
-  font-weight: 700;
-}
-
-.tabela-dados tfoot th {
-  text-align: right;
+.info-templo {
+  font-size: 0.95rem;
   color: var(--cor-texto);
+  text-align: center;
 }
 
-.tabela-dados tfoot td {
-  text-align: right;
+.info-templo strong {
   color: var(--cor-primaria);
+}
+
+.imagem-templo {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 6px;
 }
 
 .rodape-pagina {
@@ -218,7 +174,13 @@ nav > ul a.ativo {
   color: #e2e8f0;
 }
 
-@media screen and (min-width: 760px) {
+@media screen and (min-width: 640px) {
+  .grade-templos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (min-width: 960px) {
   .btn-menu {
     display: none;
   }
@@ -254,7 +216,7 @@ nav > ul a.ativo {
     padding: 0.55rem 0.9rem;
   }
 
-  .cartao {
-    padding: 1.75rem;
+  .grade-templos {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
