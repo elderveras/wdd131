@@ -1,8 +1,5 @@
-/* ================================================= */
-/* WDD 131 - Semana 02: Álbum de Templos (Mobile First) */
-/* ================================================= */
+/* WDD 131 - Álbum de Templos (Mobile First) */
 
-/* Reset básico e tipografia global */
 * {
   margin: 0;
   padding: 0;
@@ -12,69 +9,85 @@
 body {
   font-family: "Roboto", sans-serif;
   background-color: #f4f4f9;
-  color: #333;
+  color: #1f2933;
   line-height: 1.6;
   padding: 1rem;
 }
 
-/* Cabeçalho e Menu de Navegação (Flexbox) */
 header {
   background-color: #003366;
-  color: #fff;
+  color: #ffffff;
   padding: 1rem;
-  text-align: center;
   border-radius: 8px 8px 0 0;
 }
 
-header h1 {
-  font-size: 1.5rem;
-  margin-bottom: 0.5rem;
+.topo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.titulo-site {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+#menu-btn {
+  background: none;
+  border: 1px solid #ffffff;
+  color: #ffffff;
+  font-size: 1.4rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  cursor: pointer;
 }
 
 nav {
-  display: flex;
-  flex-direction: column; /* No telemóvel, os links ficam empilhados ou em linha flexível */
+  display: none;
+  flex-direction: column;
   gap: 0.5rem;
   align-items: center;
-  margin-top: 1rem;
+  margin-top: 0.75rem;
+}
+
+nav.aberto {
+  display: flex;
 }
 
 nav a {
-  color: #fff;
+  color: #ffffff;
   text-decoration: none;
   font-weight: 700;
   padding: 0.5rem 1rem;
-  transition: background-color 0.3s;
-}
-
-nav a:hover {
-  background-color: rgba(255, 255, 255, 0.2);
   border-radius: 4px;
 }
 
-/* Área Principal e Grelha de Imagens (CSS Grid - Mobile: 1 Coluna) */
+nav a:hover {
+  background-color: #00509e;
+}
+
 main {
-  background-color: #fff;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  background-color: #ffffff;
   padding: 1.5rem;
   border-radius: 0 0 8px 8px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
 }
 
-main h2 {
+main h1 {
   text-align: center;
-  margin-bottom: 1.5rem;
   color: #003366;
+  font-size: 1.5rem;
 }
 
-/* Estilo dos Cartões de Templos (<figure>) */
 figure {
   background-color: #fafafa;
-  border: 1px solid #ddd;
+  border: 1px solid #cccccc;
   border-radius: 6px;
-  margin-bottom: 1.5rem;
   padding: 1rem;
   text-align: center;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 figure img {
@@ -85,14 +98,13 @@ figure img {
 
 figcaption {
   margin-top: 0.75rem;
-  font-weight: bold;
-  color: #555;
+  font-weight: 700;
+  color: #1f2933;
 }
 
-/* Rodapé */
 footer {
   text-align: center;
   margin-top: 2rem;
   font-size: 0.9rem;
-  color: #666;
+  color: #1f2933;
 }

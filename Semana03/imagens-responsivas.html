@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WDD 131 - Imagens Responsivas</title>
+    <meta
+      name="description"
+      content="Exemplo de uso de picture e srcset para imagens responsivas no curso WDD 131."
+    />
+    <meta name="author" content="Eduardo David Barbosa Lucena de Veras" />
+    <link rel="stylesheet" href="estilos/imagens-responsivas.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Imagens Responsivas com &lt;picture&gt;</h1>
+      <picture>
+        <source
+          media="(min-width: 1000px)"
+          srcset="imagens/principal-grande.webp"
+        />
+        <source
+          media="(min-width: 500px)"
+          srcset="imagens/principal-media.webp"
+        />
+        <img
+          src="imagens/principal-pequena.webp"
+          alt="Imagem responsiva de paisagem principal"
+          width="500"
+          height="250"
+        />
+      </picture>
+    </main>
+  </body>
+</html>

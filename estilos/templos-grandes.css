@@ -1,10 +1,8 @@
-/* ================================================= */
-/* WDD 131 - Semana 02: Álbum de Templos (Desktop)     */
-/* ================================================= */
+/* WDD 131 - Álbum de Templos (Visualização Maior) */
 
 @media screen and (min-width: 640px) {
   body {
-    max-width: 900px;
+    max-width: 960px;
     margin: 0 auto;
     padding: 2rem;
   }
@@ -13,44 +11,48 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1.5rem 2rem;
+    padding: 1.25rem 2rem;
   }
 
-  header h1 {
-    margin-bottom: 0;
-    font-size: 1.8rem;
+  #menu-btn {
+    display: none;
   }
 
-  nav {
+  nav,
+  nav.aberto {
+    display: flex;
     flex-direction: row;
-    gap: 1.5rem;
+    gap: 1rem;
     margin-top: 0;
   }
 
   main {
-    display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
+    gap: 1.5rem;
     padding: 2rem;
   }
 
-  main h2 {
+  main h1 {
     grid-column: 1 / -1;
-    font-size: 1.6rem;
+    font-size: 1.75rem;
   }
 
-  /* Correção estrutural dos cartões para alinhar perfeitamente no Grid */
   figure {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     height: 100%;
-    margin-bottom: 0;
   }
 
   figure img {
     width: 100%;
     height: 220px;
     object-fit: cover;
+  }
+}
+
+@media screen and (min-width: 900px) {
+  main {
+    grid-template-columns: repeat(3, 1fr);
   }
 }

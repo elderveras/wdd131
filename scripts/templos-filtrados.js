@@ -90,11 +90,25 @@ function obterAnoConsagracao(textoConsagracao) {
   return correspondencia ? Number(correspondencia[0]) : 0;
 }
 
+function criarLinhaInfo(rotulo, valor) {
+  const paragrafo = document.createElement("p");
+  paragrafo.classList.add("info-templo");
+
+  const forte = document.createElement("strong");
+  forte.textContent = `${rotulo}: `;
+
+  const texto = document.createTextNode(valor);
+  paragrafo.append(forte, texto);
+  return paragrafo;
+}
+
 function renderizarCartoes(lista) {
   const grade = document.querySelector("#grade-templos");
   if (!grade) return;
 
-  grade.innerHTML = "";
+  grade.replaceChildren();
+
+  const fragmento = document.createDocumentFragment();
 
   lista.forEach((templo) => {
     const cartao = document.createElement("article");
@@ -105,31 +119,28 @@ function renderizarCartoes(lista) {
     const h2 = document.createElement("h2");
     h2.textContent = templo.nomeDoTemplo;
 
-    const pLocal = document.createElement("p");
-    pLocal.classList.add("info-templo");
-    pLocal.innerHTML = `<strong>Localização:</strong> ${templo.localizacao}`;
-
-    const pConsagracao = document.createElement("p");
-    pConsagracao.classList.add("info-templo");
-    pConsagracao.innerHTML = `<strong>Consagração:</strong> ${templo.consagracao}`;
-
-    const pArea = document.createElement("p");
-    pArea.classList.add("info-templo");
-    pArea.innerHTML = `<strong>Área:</strong> ${templo.area.toLocaleString("en-US")} pés²`;
+    const pLocal = criarLinhaInfo("Localização", templo.localizacao);
+    const pConsagracao = criarLinhaInfo("Consagração", templo.consagracao);
+    const pArea = criarLinhaInfo(
+      "Área",
+      `${templo.area.toLocaleString("en-US")} pés²`,
+    );
 
     cabecalho.append(h2, pLocal, pConsagracao, pArea);
 
     const img = document.createElement("img");
     img.src = templo.urlDaImagem;
-    img.alt = templo.nomeDoTemplo;
+    img.alt = `Templo de ${templo.nomeDoTemplo} em ${templo.localizacao}`;
     img.width = 400;
     img.height = 250;
     img.loading = "lazy";
     img.classList.add("imagem-templo");
 
     cartao.append(cabecalho, img);
-    grade.appendChild(cartao);
+    fragmento.appendChild(cartao);
   });
+
+  grade.appendChild(fragmento);
 }
 
 function aplicarFiltro(criterio) {
@@ -159,7 +170,13 @@ function aplicarFiltro(criterio) {
   }
 
   linksFiltro.forEach((link) => {
-    link.classList.toggle("ativo", link.dataset.filtro === criterio);
+    const estaAtivo = link.dataset.filtro === criterio;
+    link.classList.toggle("ativo", estaAtivo);
+    if (estaAtivo) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
   });
 
   renderizarCartoes(filtrados);

@@ -1,1 +1,38 @@
-hbajkj
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+header,
+main,
+footer {
+  padding: 1rem;
+}
+
+header {
+  background-color: #1f3a52;
+  color: #ffffff;
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+main {
+  background-color: #f4f6f8;
+}
+
+footer {
+  background-color: #e2e8f0;
+  color: #111827;
+}

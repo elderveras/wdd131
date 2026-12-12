@@ -87,7 +87,6 @@ body {
   display: inline-block;
   width: 64px;
   height: 64px;
-  color: var(--cor-primaria);
 }
 
 .lista-dados {

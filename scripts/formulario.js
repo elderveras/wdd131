@@ -1,21 +1,24 @@
 const CHAVE_AVALIACOES = "avaliacoesCasesIphoneS05";
 
 function lerAvaliacoesSalvas() {
-  const salvo = localStorage.getItem(CHAVE_AVALIACOES);
-  if (!salvo) {
-    return [];
-  } else {
-    const lista = JSON.parse(salvo);
-    if (Array.isArray(lista)) {
-      return lista;
-    } else {
+  try {
+    const salvo = localStorage.getItem(CHAVE_AVALIACOES);
+    if (!salvo) {
       return [];
     }
+    const lista = JSON.parse(salvo);
+    return Array.isArray(lista) ? lista : [];
+  } catch {
+    return [];
   }
 }
 
 function gravarAvaliacoes(lista) {
-  localStorage.setItem(CHAVE_AVALIACOES, JSON.stringify(lista));
+  try {
+    localStorage.setItem(CHAVE_AVALIACOES, JSON.stringify(lista));
+  } catch {
+    // Ignora falhas de armazenamento local em contextos restritos
+  }
 }
 
 function pegarRecursosMarcados() {
@@ -51,12 +54,12 @@ function prepararFormulario() {
 
     if (modelo && nota && data && nome) {
       const novaAvaliacao = {
-        modelo: modelo,
-        nota: nota,
-        data: data,
-        recursos: recursos,
-        nome: nome,
-        obs: obs,
+        modelo,
+        nota,
+        data,
+        recursos,
+        nome,
+        obs,
       };
 
       const lista = lerAvaliacoesSalvas();

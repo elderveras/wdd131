@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Ícone de sol com nuvem">
+  <title>Sol com nuvem</title>
+  <circle cx="84" cy="44" r="20" fill="#f59e0b" />
+  <g stroke="#f59e0b" stroke-width="4" stroke-linecap="round">
+    <line x1="84" y1="10" x2="84" y2="18" />
+    <line x1="84" y1="70" x2="84" y2="78" />
+    <line x1="50" y1="44" x2="58" y2="44" />
+    <line x1="110" y1="44" x2="118" y2="44" />
+    <line x1="60" y1="20" x2="66" y2="26" />
+    <line x1="102" y1="62" x2="108" y2="68" />
+    <line x1="108" y1="20" x2="102" y2="26" />
+    <line x1="66" y1="62" x2="60" y2="68" />
+  </g>
+  <path d="M36 96h54a18 18 0 0 0 2-35.9A24 24 0 0 0 45 52a16 16 0 0 0-9 29.3A15 15 0 0 0 36 96z" fill="#e5e7eb" stroke="#9ca3af" stroke-width="3" stroke-linejoin="round" />
+</svg>

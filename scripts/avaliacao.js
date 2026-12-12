@@ -1,21 +1,24 @@
 const CHAVE_AVALIACOES = "avaliacoesCasesIphoneS05";
 
 function lerAvaliacoesSalvas() {
-  const salvo = localStorage.getItem(CHAVE_AVALIACOES);
-  if (!salvo) {
-    return [];
-  } else {
-    const lista = JSON.parse(salvo);
-    if (Array.isArray(lista)) {
-      return lista;
-    } else {
+  try {
+    const salvo = localStorage.getItem(CHAVE_AVALIACOES);
+    if (!salvo) {
       return [];
     }
+    const lista = JSON.parse(salvo);
+    return Array.isArray(lista) ? lista : [];
+  } catch {
+    return [];
   }
 }
 
 function gravarAvaliacoes(lista) {
-  localStorage.setItem(CHAVE_AVALIACOES, JSON.stringify(lista));
+  try {
+    localStorage.setItem(CHAVE_AVALIACOES, JSON.stringify(lista));
+  } catch {
+    // Ignora falhas de armazenamento local em contextos restritos
+  }
 }
 
 function pegarDadosDaUrl() {
@@ -29,16 +32,15 @@ function pegarDadosDaUrl() {
 
   if (modelo && nota && data && nome) {
     return {
-      modelo: modelo,
-      nota: nota,
-      data: data,
-      recursos: recursos,
-      nome: nome,
-      obs: obs,
+      modelo,
+      nota,
+      data,
+      recursos,
+      nome,
+      obs,
     };
-  } else {
-    return null;
   }
+  return null;
 }
 
 function atualizarListaComEnvio() {
@@ -56,7 +58,9 @@ function atualizarListaComEnvio() {
     topo.nota === envio.nota &&
     topo.data === envio.data &&
     topo.nome === envio.nome &&
-    topo.obs === envio.obs;
+    topo.obs === envio.obs &&
+    JSON.stringify(topo.recursos || []) ===
+      JSON.stringify(envio.recursos || []);
 
   if (!jaExisteNoTopo) {
     lista.unshift(envio);
@@ -77,7 +81,7 @@ function mostrarAvaliacoes() {
   }
 
   if (resumoEl) {
-    resumoEl.innerHTML = "";
+    resumoEl.replaceChildren();
 
     if (lista.length === 0) {
       const p = document.createElement("p");
@@ -93,7 +97,7 @@ function mostrarAvaliacoes() {
       p2.textContent = `Avaliador: ${atual.nome} | Data: ${atual.data}`;
 
       const textoRecursos =
-        atual.recursos.length > 0
+        Array.isArray(atual.recursos) && atual.recursos.length > 0
           ? atual.recursos.join(", ")
           : "Nenhum selecionado";
       const p3 = document.createElement("p");
@@ -110,7 +114,7 @@ function mostrarAvaliacoes() {
   }
 
   if (listaEl) {
-    listaEl.innerHTML = "";
+    listaEl.replaceChildren();
 
     if (lista.length === 0) {
       const li = document.createElement("li");
@@ -135,7 +139,11 @@ function prepararBotaoLimpar() {
   }
 
   botaoLimpar.addEventListener("click", () => {
-    localStorage.removeItem(CHAVE_AVALIACOES);
+    try {
+      localStorage.removeItem(CHAVE_AVALIACOES);
+    } catch {
+      // Ignora falhas de armazenamento local
+    }
     window.history.replaceState({}, document.title, "avaliacao.html");
     mostrarAvaliacoes();
   });
